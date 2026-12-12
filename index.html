@@ -65,7 +65,7 @@
   <main class="app">
     <header>GAULA WEB</header>
 
-   <iframe
+    <iframe
       id="gaulaFrame"
       src="https://script.google.com/macros/s/AKfycbxXExH9gf7R9j0uyQFB0dAkZAfhFIrn9zcb_mokRrUnIET5eRvMhWnruQcLTIteq6rp/exec"
       title="Sistema GAULA WEB"
@@ -81,5 +81,59 @@
       </a>
     </div>
   </main>
+
+  <!-- INSTALACIÓN DE GAULA WEB -->
+  <script>
+    (() => {
+      const gaulaFrame = document.getElementById('gaulaFrame');
+      if (!gaulaFrame) return;
+
+      let eventoInstalacionGAULA = null;
+
+      window.addEventListener('beforeinstallprompt', evento => {
+        evento.preventDefault();
+        eventoInstalacionGAULA = evento;
+      });
+
+      window.addEventListener('appinstalled', () => {
+        eventoInstalacionGAULA = null;
+
+        gaulaFrame.contentWindow.postMessage({
+          type: 'GAULA_APP_INSTALLED'
+        }, '*');
+      });
+
+      window.addEventListener('message', async evento => {
+        if (evento.source !== gaulaFrame.contentWindow) return;
+        if (!evento.data || evento.data.type !== 'GAULA_INSTALL_REQUEST') return;
+
+        if (!eventoInstalacionGAULA) {
+          gaulaFrame.contentWindow.postMessage({
+            type: 'GAULA_INSTALL_UNAVAILABLE'
+          }, '*');
+          return;
+        }
+
+        const solicitud = eventoInstalacionGAULA;
+        eventoInstalacionGAULA = null;
+
+        try {
+          await solicitud.prompt();
+          const resultado = await solicitud.userChoice;
+
+          gaulaFrame.contentWindow.postMessage({
+            type: resultado.outcome === 'accepted'
+              ? 'GAULA_INSTALL_ACCEPTED'
+              : 'GAULA_INSTALL_DISMISSED'
+          }, '*');
+
+        } catch (error) {
+          gaulaFrame.contentWindow.postMessage({
+            type: 'GAULA_INSTALL_UNAVAILABLE'
+          }, '*');
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
