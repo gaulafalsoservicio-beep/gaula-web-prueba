@@ -5,8 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07132f">
-  <title>GAULA WEB - Prueba</title>
-  <link rel="manifest" href="manifest.json">
+  <title>GAULA WEB</title>
   <style>
     body {
       margin: 0;
@@ -21,10 +20,7 @@
     }
     .contenedor {
       padding: 30px;
-    }
-    .escudo {
-      font-size: 65px;
-      margin-bottom: 15px;
+      max-width: 440px;
     }
     h1 {
       color: #e5bd55;
@@ -33,42 +29,28 @@
     p {
       line-height: 1.6;
     }
-    button {
+    a {
+      display: inline-block;
       margin-top: 20px;
-      padding: 15px 25px;
-      border: 0;
+      padding: 16px 28px;
       border-radius: 8px;
       background: #e5bd55;
       color: #07132f;
       font-weight: bold;
-      font-size: 16px;
+      font-size: 17px;
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
   <main class="contenedor">
-    <div class="escudo">🛡️</div>
     <h1>GAULA WEB</h1>
-    <p>Prueba de instalación en dispositivos móviles.</p>
     <p>Seguridad y acompañamiento al ciudadano.</p>
-    <button id="instalar" hidden>INSTALAR GAULA WEB</button>
-    <p id="mensaje"></p>
+    <p>Presione el botón para ingresar a la aplicación oficial.</p>
+
+    <a href="https://script.google.com/macros/s/AKfycbybr4fpaJ1ENtf-xDJjqvexawvqL5pZz6vbPeq_O7olAxXh8Ubb-9nBW4VcLgyTGTV3EQ/exec">
+      ABRIR GAULA WEB
+    </a>
   </main>
-  <script>
-    let instalacion;
-    const boton = document.getElementById("instalar");
-    window.addEventListener("beforeinstallprompt", evento => {
-      evento.preventDefault();
-      instalacion = evento;
-      boton.hidden = false;
-    });
-    boton.addEventListener("click", async () => {
-      if (!instalacion) return;
-      instalacion.prompt();
-      await instalacion.userChoice;
-      instalacion = null;
-      boton.hidden = true;
-    });
-  </script>
 </body>
 </html>
