@@ -8,132 +8,13 @@
   <meta name="description" content="Sistema GAULA WEB">
   <title>GAULA WEB</title>
 
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./gaula-web-icon-192.png">
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html, body {
-      margin: 0;
-      width: 100%;
-      height: 100%;
-      background: #07132f;
-      font-family: Arial, sans-serif;
-    }
-
-    .app {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      min-height: 48px;
-      padding: 10px;
-      background: #07132f;
-      color: #e5bd55;
-      text-align: center;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    iframe {
-      flex: 1;
-      width: 100%;
-      border: 0;
-      background: white;
-    }
-
-    .alternativa {
-      padding: 9px;
-      text-align: center;
-      background: #07132f;
-    }
-
-    .alternativa a {
-      color: #e5bd55;
-      font-size: 13px;
-    }
-  </style>
-</head>
-
-<body>
-  <main class="app">
-    <header>GAULA WEB</header>
-
-    <iframe
-      id="gaulaFrame"
-      src="https://script.google.com/macros/s/AKfycbybr4fpaJ1ENtf-xDJjqvexawvqL5pZz6vbPeq_O7olAxXh8Ubb-9nBW4VcLgyTGTV3EQ/exec"
-      title="Sistema GAULA WEB"
-      allow="geolocation">
-    </iframe>
-
-    <div class="alternativa">
-      <a
-        href="https://script.google.com/macros/s/AKfycbybr4fpaJ1ENtf-xDJjqvexawvqL5pZz6vbPeq_O7olAxXh8Ubb-9nBW4VcLgyTGTV3EQ/exec"
-        target="_blank"
-        rel="noopener">
-        Abrir GAULA WEB en otra pestaña
-      </a>
-    </div>
-  </main>
-
-  <!-- INSTALACIÓN DE GAULA WEB -->
   <script>
-    (() => {
-      const gaulaFrame = document.getElementById('gaulaFrame');
-      if (!gaulaFrame) return;
-
-      let eventoInstalacionGAULA = null;
-
-      window.addEventListener('beforeinstallprompt', evento => {
-        evento.preventDefault();
-        eventoInstalacionGAULA = evento;
-      });
-
-      window.addEventListener('appinstalled', () => {
-        eventoInstalacionGAULA = null;
-
-        gaulaFrame.contentWindow.postMessage({
-          type: 'GAULA_APP_INSTALLED'
-        }, '*');
-      });
-
-      window.addEventListener('message', async evento => {
-        if (evento.source !== gaulaFrame.contentWindow) return;
-        if (!evento.data || evento.data.type !== 'GAULA_INSTALL_REQUEST') return;
-
-        if (!eventoInstalacionGAULA) {
-          gaulaFrame.contentWindow.postMessage({
-            type: 'GAULA_INSTALL_UNAVAILABLE'
-          }, '*');
-          return;
-        }
-
-        const solicitud = eventoInstalacionGAULA;
-        eventoInstalacionGAULA = null;
-
-        try {
-          await solicitud.prompt();
-          const resultado = await solicitud.userChoice;
-
-          gaulaFrame.contentWindow.postMessage({
-            type: resultado.outcome === 'accepted'
-              ? 'GAULA_INSTALL_ACCEPTED'
-              : 'GAULA_INSTALL_DISMISSED'
-          }, '*');
-
-        } catch (error) {
-          gaulaFrame.contentWindow.postMessage({
-            type: 'GAULA_INSTALL_UNAVAILABLE'
-          }, '*');
-        }
-      });
-    })();
+    window.location.replace(
+      "https://script.google.com/macros/s/AKfycbybr4fpaJ1ENtf-xDJjqvexawvqL5pZz6vbPeq_O7olAxXh8Ubb-9nBW4VcLgyTGTV3EQ/exec"
+    );
   </script>
+</head>
+<body>
+  <p>Abriendo GAULA WEB...</p>
 </body>
 </html>
